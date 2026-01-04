@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aquatech Industries Inc. - Precision Infrastructure Management powered by Human Intelligence & AI. Managing $25M-$50M telecommunication portfolios.">
+    <title>Aquatech Industries Inc. | Precision Infrastructure Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050a10;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #1e293b, #050a10);
+            position: relative;
+        }
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56, 189, 248, 0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        .accent-glow {
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+        }
+        .accent-glow:hover {
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+        .partner-carousel {
+            animation: scroll 20s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .stat-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(15, 23, 42, 0.3));
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-5px);
+        }
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.4));
+            border-left: 3px solid #0ea5e9;
+        }
+        .service-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        .service-card:hover::before {
+            left: 100%;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .hero-image-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .impact-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            border-radius: 1rem;
+            z-index: 0;
+        }
+        /* Alignment Form Modal Styles */
+        .alignment-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background: rgba(5, 10, 16, 0.95);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease-out;
+        }
+        .alignment-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .alignment-modal-content {
+            background: #1a2332;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .alignment-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            font-weight: 300;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 10;
+        }
+        .alignment-modal-close:hover {
+            color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.1);
+            transform: rotate(90deg);
+        }
+        .alignment-value-props {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .alignment-value-prop {
+            padding: 1.5rem 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .alignment-value-prop:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-3px);
+        }
+        .alignment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .alignment-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .alignment-form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+        .alignment-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(5, 10, 16, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        .alignment-input:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+            background: rgba(5, 10, 16, 0.95);
+        }
+        .alignment-input::placeholder {
+            color: #64748b;
+        }
+        .alignment-helper-text {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        .alignment-submit-btn {
+            position: relative;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .alignment-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+        }
+        .alignment-submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .alignment-message {
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .alignment-message.show {
+            display: flex;
+        }
+        .alignment-message.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+        .alignment-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+        .alignment-success-screen {
+            display: none;
+        }
+        .alignment-success-screen.show {
+            display: block;
+        }
+        .alignment-next-steps {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+        .alignment-spinner {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            animation: spin 0.6s linear infinite;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        @media (max-width: 768px) {
+            .alignment-modal-content {
+                padding: 1.5rem;
+                max-height: 95vh;
+            }
+            .alignment-value-props {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full p-6 lg:p-8 flex justify-between items-center z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
+        <div class="text-xl lg:text-2xl font-bold tracking-tighter text-sky-400">
+            AQUATECH <span class="text-white">INDUSTRIES</span>
+        </div>
+        <div class="hidden md:flex space-x-6 lg:space-x-8 text-sm uppercase tracking-widest text-gray-400">
+            <a href="#services" class="hover:text-sky-400 transition">Services</a>
+            <a href="#testimonials" class="hover:text-sky-400 transition">Testimonials</a>
+            <a href="#impact" class="hover:text-sky-400 transition">Impact</a>
+            <a href="#waiting-list" class="border border-sky-500 px-4 py-2 text-sky-500 hover:bg-sky-500 hover:text-white transition rounded">Join Waiting List</a>
+        </div>
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-sky-400" onclick="toggleMobileMenu()">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed top-20 left-0 w-full bg-slate-950/95 backdrop-blur-md z-40 p-8 border-b border-slate-800">
+        <div class="flex flex-col space-y-4 text-center uppercase tracking-widest text-gray-400">
+            <a href="#services" class="hover:text-sky-400 transition" onclick="toggleMobileMenu()">Services</a>
+            <a href="#testimonials" class="hover:text-sky-400 transition" onclick="toggleMobileMenu()">Testimonials</a>
+            <a href="#impact" class="hover:text-sky-400 transition" onclick="toggleMobileMenu()">Impact</a>
+            <a href="#waiting-list" class="border border-sky-500 px-4 py-2 text-sky-500 hover:bg-sky-500 hover:text-white transition rounded inline-block" onclick="toggleMobileMenu()">Join Waiting List</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient min-h-screen flex flex-col justify-center px-6 lg:px-24 pt-24">
+        <div class="hero-image-overlay"></div>
+        <div class="max-w-5xl relative z-10">
+            <div class="inline-block px-4 py-2 bg-sky-950/30 border border-sky-500/30 rounded-full text-sky-400 text-xs uppercase tracking-widest mb-6">
+                Human Intelligence × Multi-Agent AI
+            </div>
+            <h1 class="text-4xl lg:text-7xl font-extrabold mb-6 leading-tight">
+                Critical Infrastructure.<br>
+                <span class="text-sky-400">Quantifiable Precision.</span>
+            </h1>
+            <p class="text-lg lg:text-xl text-gray-400 mb-8 max-w-3xl leading-relaxed">
+                <strong class="text-white">$25M–$50M</strong> telecommunications infrastructure. Delivered on time, under budget. <strong class="text-white">Every time.</strong><br>
+                <span class="text-base lg:text-lg mt-2 block">Human expertise meets AI precision. Zero delays. Zero overruns. Measurable results.</span>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                <a href="#waiting-list" class="bg-sky-600 hover:bg-sky-500 text-white px-8 py-4 font-bold rounded transition accent-glow text-center">
+                    JOIN THE 2026 WAITING LIST
+                </a>
+                <a href="#services" class="border border-sky-500 text-sky-400 px-8 py-4 font-bold rounded hover:bg-sky-500/10 transition text-center">
+                    EXPLORE CAPABILITIES
+                </a>
+            </div>
+            <!-- Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16">
+                <div class="stat-card p-6 rounded-lg">
+                    <div class="text-3xl font-bold text-sky-400 mb-2">$25M-$50M</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Annual Portfolio Value</div>
+                </div>
+                <div class="stat-card p-6 rounded-lg">
+                    <div class="text-3xl font-bold text-sky-400 mb-2">100%</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">On-Time Delivery Rate</div>
+                </div>
+                <div class="stat-card p-6 rounded-lg">
+                    <div class="text-3xl font-bold text-sky-400 mb-2">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Budget Overruns</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Partner Carousel -->
+    <section class="py-16 bg-slate-900/50 border-y border-slate-800 overflow-hidden">
+        <p class="text-center text-xs uppercase tracking-[0.3em] text-gray-500 mb-12">Built on Trusted Alliances</p>
+        <div class="relative">
+            <div class="flex gap-16 partner-carousel whitespace-nowrap px-8">
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">SAMSUNG</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">SHAW</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">TELUS</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">CITY OF BURNABY</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">CIVIL CONTRACTORS</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">SAMSUNG</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">SHAW</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">TELUS</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">CITY OF BURNABY</span>
+                <span class="text-2xl lg:text-3xl font-bold text-gray-600 hover:text-sky-400 transition">CIVIL CONTRACTORS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Showcase -->
+    <section class="py-20 px-6 lg:px-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="relative group overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=800&q=80" alt="Infrastructure Construction" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Large-Scale Deployment</h3>
+                            <p class="text-gray-400 text-sm">Managing complex infrastructure projects across British Columbia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Network Infrastructure" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent flex items-end p-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Next-Gen Connectivity</h3>
+                            <p class="text-gray-400 text-sm">Delivering 5G wireless and fiber infrastructure for the future</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-32 px-6 lg:px-24 bg-gradient-to-b from-slate-950 to-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80" alt="Global Network" class="w-full h-full object-cover">
+        </div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-2 bg-sky-950/30 border border-sky-500/30 rounded-full text-sky-400 text-xs uppercase tracking-widest mb-6">
+                Strategic Partnership Opportunity
+            </div>
+            <h2 class="text-4xl lg:text-6xl font-bold mb-6 text-white">
+                Ready to Transform Your <span class="text-sky-400">Infrastructure Project?</span>
+            </h2>
+            <p class="text-xl text-gray-400 mb-8 leading-relaxed max-w-3xl mx-auto">
+                Let's discuss how our precision project management and AI-enhanced fiscal oversight can deliver your telecommunications infrastructure on time and under budget.
+            </p>
+            <button onclick="openAlignmentForm()" class="bg-sky-600 hover:bg-sky-500 text-white px-12 py-5 text-lg font-bold rounded transition accent-glow inline-flex items-center gap-3">
+                <span>Schedule Alignment Call</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+            <p class="text-sm text-gray-500 mt-6">
+                Free 30-minute consultation • No obligation • Immediate ROI assessment
+            </p>
+        </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section id="services" class="py-24 px-6 lg:px-24 bg-gradient-to-b from-slate-950 to-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-4">
+                    Elite Project Management for <span class="text-sky-400">High-Stakes Networks</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-3xl mx-auto">
+                    Specialized oversight of massive telecommunications rollouts with zero-margin-for-error precision.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Fibre Infrastructure -->
+                <div class="service-card p-8 border-l-4 border-sky-500 bg-slate-900/50 backdrop-blur rounded-lg hover:bg-slate-900/70 transition">
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" alt="Fiber Optic Cables" class="service-image">
+                    <div class="text-sky-400 text-4xl font-bold mb-4">01</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Fibre Infrastructure Management</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Strategic oversight of large-scale OSP (Outside Plant) deployments. From permitting and stakeholder engagement to final splicing and testing, we ensure your backbone is robust, redundant, and ready for 10G+ demands.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ Long-haul & last-mile deployments</li>
+                        <li>✓ Permitting & regulatory compliance</li>
+                        <li>✓ Quality assurance & testing protocols</li>
+                    </ul>
+                </div>
+
+                <!-- Wireless Implementation -->
+                <div class="service-card p-8 border-l-4 border-sky-500 bg-slate-900/50 backdrop-blur rounded-lg hover:bg-slate-900/70 transition">
+                    <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80" alt="5G Cell Tower" class="service-image">
+                    <div class="text-sky-400 text-4xl font-bold mb-4">02</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Cell Tower & Wireless Implementation</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Mastering the complexities of 5G rollout and macro-site implementation. We manage the delicate balance of site acquisition, structural compliance, and carrier-grade equipment installation with zero-margin-for-error precision.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ Site acquisition & zoning</li>
+                        <li>✓ 5G macro-site construction</li>
+                        <li>✓ Equipment commissioning</li>
+                    </ul>
+                </div>
+
+                <!-- AI-Enhanced Fiscal Oversight -->
+                <div class="service-card p-8 border-l-4 border-sky-500 bg-slate-900/50 backdrop-blur rounded-lg hover:bg-slate-900/70 transition">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Data Analytics Dashboard" class="service-image">
+                    <div class="text-sky-400 text-4xl font-bold mb-4">03</div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">AI-Enhanced Fiscal Oversight</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        We leverage a proprietary multi-agent AI framework to monitor project burn rates, supply chain fluctuations, and labor efficiency in real-time. This allows us to maintain a 100% adherence rate to allocated budgets of $25M+.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ Real-time budget monitoring</li>
+                        <li>✓ Predictive cost analytics</li>
+                        <li>✓ Supply chain optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 px-6 lg:px-24 bg-slate-950">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl lg:text-5xl font-bold mb-4 text-center">
+                Perspectives on <span class="text-sky-400 italic">Performance</span>
+            </h2>
+            <p class="text-center text-gray-400 mb-16 text-lg">
+                What industry leaders say about working with Aquatech.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card p-8 rounded-lg">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" alt="Professional" class="w-16 h-16 rounded-full object-cover border-2 border-sky-500">
+                        <div>
+                            <p class="font-bold text-white">Senior Project Director</p>
+                            <p class="text-sm text-gray-500">Tier-1 Telecommunications Provider</p>
+                        </div>
+                    </div>
+                    <div class="text-sky-400 text-5xl mb-4">"</div>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        In the infrastructure world, 'on time and under budget' is often a myth. Aquatech made it a reality for our regional fibre expansion. Their integration of AI into project tracking gave us clarity we've never had before.
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card p-8 rounded-lg">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Professional" class="w-16 h-16 rounded-full object-cover border-2 border-sky-500">
+                        <div>
+                            <p class="font-bold text-white">Project Lead</p>
+                            <p class="text-sm text-gray-500">Civil Engineering Partner</p>
+                        </div>
+                    </div>
+                    <div class="text-sky-400 text-5xl mb-4">"</div>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        Navigating municipal requirements for the City of Burnaby requires a surgical touch. Aquatech's project management was seamless, professional, and consistently ahead of schedule.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Impact / Green Initiative -->
+    <section id="impact" class="py-24 px-6 lg:px-24 bg-gradient-to-b from-slate-900 to-slate-950">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-gradient-to-br from-sky-950/30 to-slate-900/50 p-12 lg:p-16 rounded-2xl border border-sky-900/50 backdrop-blur relative overflow-hidden">
+                <div class="impact-bg-image"></div>
+                <div class="max-w-3xl relative z-10">
+                    <div class="inline-block px-4 py-2 bg-green-950/30 border border-green-500/30 rounded-full text-green-400 text-xs uppercase tracking-widest mb-6">
+                        Community Give-Back Program
+                    </div>
+                    <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-white">
+                        The Aquatech <span class="text-sky-400 underline decoration-sky-500">Public Publication Program</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-6 leading-relaxed">
+                        Engineering Transparency for a Sustainable Future
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        At Aquatech, we believe that high-level infrastructure expertise should benefit the public good. We are proud to announce our <strong class="text-white">Environmental Proposal Program</strong>.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        We utilize our internal resources to research, draft, and publish comprehensive proposals for environmentally conscious infrastructure projects designed for public funding. By making these blueprints available to the public and government bodies, we aim to accelerate the transition to sustainable, low-impact connectivity solutions in British Columbia and beyond.
+                    </p>
+
+                    <!-- Preview Area -->
+                    <div class="border-t border-sky-800/30 pt-8">
+                        <p class="text-sm text-gray-500 uppercase tracking-widest mb-4">Featured Publications</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-900/60 p-4 border border-slate-700 rounded hover:border-sky-500 transition cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sky-400 font-mono text-sm">Environmental_Proposal_2026.pdf</p>
+                                        <p class="text-xs text-gray-500">Low-Impact Fibre Deployment Guidelines</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-slate-900/60 p-4 border border-slate-700 rounded hover:border-sky-500 transition cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sky-400 font-mono text-sm">Sustainable_Wireless_BC.pdf</p>
+                                        <p class="text-xs text-gray-500">Green 5G Infrastructure Framework</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waiting List / Contact -->
+    <section id="waiting-list" class="py-32 px-6 bg-gradient-to-b from-slate-950 to-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" alt="Modern City Infrastructure" class="w-full h-full object-cover">
+        </div>
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-2 bg-amber-950/30 border border-amber-500/30 rounded-full text-amber-400 text-xs uppercase tracking-widest mb-6">
+                Limited Availability
+            </div>
+            <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-white">
+                Secure Your Slot in Our Portfolio
+            </h2>
+            <p class="text-gray-400 mb-4 text-lg leading-relaxed">
+                To maintain the precision and attention that define our service standard, Aquatech accepts a maximum of <strong class="text-white">two simultaneous project engagements</strong>.
+            </p>
+            <p class="text-sky-400 mb-8 uppercase tracking-widest text-sm font-bold">
+                Currently at Capacity — 2 Clients on Waiting List
+            </p>
+
+            <!-- Email Capture Form -->
+            <form class="max-w-lg mx-auto" onsubmit="handleFormSubmit(event)">
+                <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                    <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="Corporate Email Address"
+                        required
+                        class="flex-1 bg-slate-900 border border-slate-700 px-6 py-4 rounded text-white focus:outline-none focus:border-sky-500 transition"
+                    >
+                    <button
+                        type="submit"
+                        class="bg-sky-600 hover:bg-sky-500 text-white px-8 py-4 font-bold rounded transition accent-glow whitespace-nowrap"
+                    >
+                        JOIN WAITLIST
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 text-left sm:text-center">
+                    By submitting, you agree to be contacted regarding project availability and services. We respect your privacy and will never share your information.
+                </p>
+            </form>
+
+            <div id="successMessage" class="hidden mt-8 p-4 bg-sky-950/30 border border-sky-500 rounded text-sky-400">
+                Thank you for your interest. We'll contact you regarding future project availability.
+            </div>
+        </div>
+    </section>
+
+    <!-- Alignment Form Modal -->
+    <div id="alignmentModal" class="alignment-modal">
+        <div class="alignment-modal-content">
+            <span class="alignment-modal-close" onclick="closeAlignmentForm()">&times;</span>
+
+            <div id="alignmentFormSection">
+                <div class="alignment-form-header">
+                    <div class="text-center mb-8">
+                        <div class="text-2xl font-bold tracking-tighter text-sky-400 mb-4">
+                            AQUATECH <span class="text-white">INDUSTRIES</span>
+                        </div>
+                        <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-white">Project Alignment Call</h2>
+                        <p class="text-gray-400">Let's discuss how we can deliver your infrastructure project with precision and fiscal discipline</p>
+                    </div>
+                </div>
+
+                <!-- Value Props in Modal -->
+                <div class="alignment-value-props">
+                    <div class="alignment-value-prop">
+                        <div class="text-3xl mb-2">🎯</div>
+                        <h4 class="text-sky-400 font-bold mb-2">Strategic Planning</h4>
+                        <p class="text-sm text-gray-500">Tailored project management for your infrastructure goals</p>
+                    </div>
+                    <div class="alignment-value-prop">
+                        <div class="text-3xl mb-2">⚡</div>
+                        <h4 class="text-sky-400 font-bold mb-2">Proven Execution</h4>
+                        <p class="text-sm text-gray-500">100% on-time delivery with zero budget overruns</p>
+                    </div>
+                    <div class="alignment-value-prop">
+                        <div class="text-3xl mb-2">🔄</div>
+                        <h4 class="text-sky-400 font-bold mb-2">AI-Enhanced Oversight</h4>
+                        <p class="text-sm text-gray-500">Real-time monitoring and predictive analytics</p>
+                    </div>
+                </div>
+
+                <!-- Alignment Form -->
+                <form id="alignmentForm" class="alignment-form">
+                    <div class="alignment-form-group">
+                        <label for="alignEmail">
+                            Your Email Address <span class="text-sky-400">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="alignEmail"
+                            name="email"
+                            required
+                            placeholder="you@company.com"
+                            class="alignment-input"
+                        >
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignName">
+                            Your Name <span class="text-sky-400">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="alignName"
+                            name="name"
+                            required
+                            placeholder="John Smith"
+                            class="alignment-input"
+                        >
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignPosition">
+                            Your Position/Title <span class="text-sky-400">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="alignPosition"
+                            name="position"
+                            required
+                            placeholder="e.g., Project Director, VP of Infrastructure, CTO"
+                            class="alignment-input"
+                        >
+                        <span class="alignment-helper-text">Helps us understand your project authority</span>
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignCompany">
+                            Company Name <span class="text-sky-400">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="alignCompany"
+                            name="company"
+                            required
+                            placeholder="Your Organization"
+                            class="alignment-input"
+                        >
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignWebsite">
+                            Company Website
+                        </label>
+                        <input
+                            type="url"
+                            id="alignWebsite"
+                            name="website"
+                            placeholder="https://yourcompany.com"
+                            class="alignment-input"
+                        >
+                        <span class="alignment-helper-text">We'll research your organization to better prepare for our call</span>
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignProjectType">
+                            Project Type <span class="text-sky-400">*</span>
+                        </label>
+                        <select id="alignProjectType" name="projectType" required class="alignment-input">
+                            <option value="">Select project type...</option>
+                            <option value="fibre">Fibre Infrastructure Deployment</option>
+                            <option value="wireless">Cell Tower / 5G Wireless Implementation</option>
+                            <option value="both">Combined Fibre & Wireless</option>
+                            <option value="other">Other Telecommunications Infrastructure</option>
+                        </select>
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignBudget">
+                            Estimated Project Budget <span class="text-sky-400">*</span>
+                        </label>
+                        <select id="alignBudget" name="budget" required class="alignment-input">
+                            <option value="">Select budget range...</option>
+                            <option value="under-10m">Under $10M</option>
+                            <option value="10-25m">$10M - $25M</option>
+                            <option value="25-50m">$25M - $50M</option>
+                            <option value="over-50m">Over $50M</option>
+                        </select>
+                        <span class="alignment-helper-text">Helps us ensure we're the right fit for your project scale</span>
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignChallenges">
+                            Project Challenges & Requirements <span class="text-sky-400">*</span>
+                        </label>
+                        <textarea
+                            id="alignChallenges"
+                            name="challenges"
+                            required
+                            placeholder="e.g., Tight timeline, complex permitting, multi-stakeholder coordination, budget constraints, technical specifications..."
+                            class="alignment-input"
+                            rows="4"
+                        ></textarea>
+                        <span class="alignment-helper-text">Be as specific as possible - this helps us prepare for our call</span>
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignTimeline">
+                            Desired Project Start Timeline <span class="text-sky-400">*</span>
+                        </label>
+                        <select id="alignTimeline" name="timeline" required class="alignment-input">
+                            <option value="">Select timeline...</option>
+                            <option value="immediate">Immediate (Within 30 days)</option>
+                            <option value="1-3-months">1-3 Months</option>
+                            <option value="3-6-months">3-6 Months</option>
+                            <option value="6-12-months">6-12 Months</option>
+                            <option value="planning">Planning Phase / Exploratory</option>
+                        </select>
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignPreferredDate">
+                            Preferred Date for Call <span class="text-sky-400">*</span>
+                        </label>
+                        <input
+                            type="date"
+                            id="alignPreferredDate"
+                            name="preferredDate"
+                            required
+                            class="alignment-input"
+                        >
+                        <span class="alignment-helper-text">We'll send you a calendar link to schedule the exact time</span>
+                    </div>
+
+                    <div class="alignment-form-group">
+                        <label for="alignPhone">
+                            Phone Number (Optional)
+                        </label>
+                        <input
+                            type="tel"
+                            id="alignPhone"
+                            name="phone"
+                            placeholder="+1 (555) 123-4567"
+                            class="alignment-input"
+                        >
+                    </div>
+
+                    <div id="alignmentMessageBox" class="alignment-message"></div>
+
+                    <button type="submit" class="alignment-submit-btn" id="alignmentSubmitBtn">
+                        <span>Request Consultation Call</span>
+                    </button>
+
+                    <p class="text-xs text-gray-500 text-center mt-4">
+                        Your information is secure and will never be shared. We respect your privacy.
+                    </p>
+                </form>
+            </div>
+
+            <!-- Success Screen -->
+            <div id="alignmentSuccessSection" class="alignment-success-screen">
+                <div class="text-center">
+                    <div class="text-6xl mb-6">✓</div>
+                    <h2 class="text-3xl font-bold text-sky-400 mb-4">Consultation Request Submitted!</h2>
+                    <p class="text-gray-400 mb-8 text-lg">Thank you for your interest. We've received your project alignment request.</p>
+
+                    <div class="alignment-next-steps">
+                        <h3 class="text-xl font-bold text-white mb-4">What Happens Next?</h3>
+                        <ol class="text-left space-y-4 text-gray-400">
+                            <li class="flex gap-3">
+                                <span class="text-sky-400 font-bold">1.</span>
+                                <span><strong class="text-white">Confirmation Email:</strong> Check your inbox for immediate confirmation (check spam if needed)</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-sky-400 font-bold">2.</span>
+                                <span><strong class="text-white">Project Review:</strong> Our team will review your requirements and project scope</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-sky-400 font-bold">3.</span>
+                                <span><strong class="text-white">Calendar Invitation:</strong> Within 24-48 hours, you'll receive a personalized calendar link</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-sky-400 font-bold">4.</span>
+                                <span><strong class="text-white">Strategic Consultation:</strong> 30-minute alignment call to discuss feasibility and next steps</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <button onclick="closeAlignmentForm()" class="mt-8 bg-sky-600 hover:bg-sky-500 text-white px-8 py-3 font-bold rounded transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-12 px-6 lg:px-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="text-2xl font-bold tracking-tighter text-sky-400 mb-4">
+                        AQUATECH <span class="text-white">INDUSTRIES</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Precision Infrastructure Management powered by Human Intelligence & Multi-Agent AI.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#services" class="hover:text-sky-400 transition">Services</a></li>
+                        <li><a href="#testimonials" class="hover:text-sky-400 transition">Testimonials</a></li>
+                        <li><a href="#impact" class="hover:text-sky-400 transition">Community Impact</a></li>
+                        <li><a href="#waiting-list" class="hover:text-sky-400 transition">Join Waiting List</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Social -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Connect</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>
+                            <a href="https://linkedin.com" target="_blank" class="hover:text-sky-400 transition flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                                LinkedIn Profile
+                            </a>
+                        </li>
+                        <li class="text-gray-500">British Columbia, Canada</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Aquatech Industries Inc. All rights reserved.</p>
+                <p class="mt-4 md:mt-0">
+                    Powered by <span class="text-sky-400">Human Intelligence</span> × <span class="text-sky-400">Multi-Agent AI</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form Submission Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            const successMessage = document.getElementById('successMessage');
+
+            // Here you would typically send the email to your backend
+            console.log('Email submitted:', email);
+
+            // Show success message
+            successMessage.classList.remove('hidden');
+            document.getElementById('emailInput').value = '';
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Pause animation on hover for partner carousel
+        const carousel = document.querySelector('.partner-carousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', () => {
+                carousel.style.animationPlayState = 'paused';
+            });
+            carousel.addEventListener('mouseleave', () => {
+                carousel.style.animationPlayState = 'running';
+            });
+        }
+
+        // Alignment Form Modal Functions
+        // Configuration - UPDATE THIS WITH YOUR WEBHOOK URL
+        const AQUATECH_WEBHOOK_URL = 'YOUR_WEBHOOK_URL_HERE'; // Replace with your actual webhook URL (n8n, Make, Zapier, etc.)
+
+        function openAlignmentForm() {
+            const modal = document.getElementById('alignmentModal');
+            const dateInput = document.getElementById('alignPreferredDate');
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAlignmentForm() {
+            const modal = document.getElementById('alignmentModal');
+            const formSection = document.getElementById('alignmentFormSection');
+            const successSection = document.getElementById('alignmentSuccessSection');
+
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+
+            // Reset to form view after closing
+            setTimeout(() => {
+                formSection.style.display = 'block';
+                successSection.classList.remove('show');
+                document.getElementById('alignmentForm').reset();
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('alignmentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAlignmentForm();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('alignmentModal');
+                if (modal.classList.contains('show')) {
+                    closeAlignmentForm();
+                }
+            }
+        });
+
+        // Alignment Form Submission
+        const alignmentForm = document.getElementById('alignmentForm');
+        const alignmentSubmitBtn = document.getElementById('alignmentSubmitBtn');
+        const alignmentMessageBox = document.getElementById('alignmentMessageBox');
+
+        alignmentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Disable button and show loading
+            alignmentSubmitBtn.disabled = true;
+            alignmentSubmitBtn.innerHTML = '<span class="alignment-spinner"></span><span>Submitting...</span>';
+
+            // Hide any previous messages
+            alignmentMessageBox.classList.remove('show', 'success', 'error');
+
+            // Collect form data
+            const formData = {
+                email: document.getElementById('alignEmail').value,
+                name: document.getElementById('alignName').value,
+                position: document.getElementById('alignPosition').value,
+                company: document.getElementById('alignCompany').value,
+                website: document.getElementById('alignWebsite').value || 'Not provided',
+                projectType: document.getElementById('alignProjectType').value,
+                budget: document.getElementById('alignBudget').value,
+                challenges: document.getElementById('alignChallenges').value,
+                timeline: document.getElementById('alignTimeline').value,
+                preferredDate: document.getElementById('alignPreferredDate').value,
+                phone: document.getElementById('alignPhone').value || 'Not provided',
+                submittedAt: new Date().toISOString(),
+                source: 'aquatech_website',
+                formType: 'project_alignment',
+                userAgent: navigator.userAgent,
+                referrer: document.referrer || 'Direct'
+            };
+
+            try {
+                // Send to webhook
+                const response = await fetch(AQUATECH_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                // Success! Show success screen
+                document.getElementById('alignmentFormSection').style.display = 'none';
+                document.getElementById('alignmentSuccessSection').classList.add('show');
+
+                // Scroll to top of modal
+                document.querySelector('.alignment-modal-content').scrollTop = 0;
+
+                // Optional: Track conversion in analytics
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-CONVERSION_ID/CONVERSION_LABEL',
+                        'value': 1.0,
+                        'currency': 'USD',
+                        'event_category': 'lead',
+                        'event_label': 'project_alignment_form'
+                    });
+                }
+
+                // Optional: Track with Facebook Pixel
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'Lead', {
+                        content_name: 'Project Alignment Form',
+                        content_category: 'Infrastructure Consulting'
+                    });
+                }
+
+            } catch (error) {
+                console.error('Error submitting form:', error);
+
+                // Show error message
+                alignmentMessageBox.className = 'alignment-message error show';
+                alignmentMessageBox.innerHTML = `
+                    <span>⚠️</span>
+                    <span>Something went wrong. Please try again or email us directly at contact@aquatech.com</span>
+                `;
+
+                // Re-enable button
+                alignmentSubmitBtn.disabled = false;
+                alignmentSubmitBtn.innerHTML = '<span>Request Consultation Call</span>';
+
+                // Scroll to error message
+                alignmentMessageBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+
+        // Website URL auto-formatting
+        document.getElementById('alignWebsite').addEventListener('blur', function() {
+            let url = this.value.trim();
+
+            if (url && !url.match(/^https?:\/\//i)) {
+                url = 'https://' + url;
+                this.value = url;
+            }
+        });
+
+        // Date validation - prevent past dates
+        document.getElementById('alignPreferredDate').addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedDate < today) {
+                this.value = '';
+                alignmentMessageBox.className = 'alignment-message error show';
+                alignmentMessageBox.innerHTML = `
+                    <span>⚠️</span>
+                    <span>Please select a date in the future</span>
+                `;
+                setTimeout(() => {
+                    alignmentMessageBox.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
